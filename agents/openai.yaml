@@ -1,0 +1,4 @@
+interface:
+  display_name: "WizTree Disk Cleaner"
+  short_description: "Analyze WizTree exports and clean Windows disks safely"
+  default_prompt: "Use $wiztree-disk-cleaner to analyze a WizTree CSV and prepare a staged cleanup plan."

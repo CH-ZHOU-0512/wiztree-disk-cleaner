@@ -1,0 +1,6 @@
+*.csv
+reports/
+.work/
+*.cleanup-plan.json
+cleanup-log-*.jsonl
+cleanup-result-*.json

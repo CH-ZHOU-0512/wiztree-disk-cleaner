@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "allowed_root": "C:\\",
+  "items": [
+    {
+      "path": "C:\\Users\\Example\\AppData\\Local\\Temp",
+      "action": "clear_directory_contents",
+      "tier": 1,
+      "approved": true,
+      "reason": "User approved clearing the per-user temporary directory contents."
+    }
+  ]
+}
