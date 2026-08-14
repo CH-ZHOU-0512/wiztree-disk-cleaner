@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="WizTree Disk Cleaner 是一个具有审批门禁、三级风险模型和审计日志的 Windows 磁盘清理 Agent Skill。">
+  <link rel="canonical" href="https://ch-zhou-0512.github.io/wiztree-disk-cleaner/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WizTree Disk Cleaner">
+  <meta property="og:description" content="Audit first. Delete only what was approved.">
+  <meta property="og:url" content="https://ch-zhou-0512.github.io/wiztree-disk-cleaner/">
+  <meta property="og:image" content="https://ch-zhou-0512.github.io/wiztree-disk-cleaner/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WizTree Disk Cleaner">
+  <meta name="twitter:description" content="Audit first. Delete only what was approved.">
+  <meta name="twitter:image" content="https://ch-zhou-0512.github.io/wiztree-disk-cleaner/og.png">
+  <title>WizTree Disk Cleaner — 审批优先的 Windows 磁盘清理 Skill</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "WizTree Disk Cleaner",
+    "description": "A safety-gated Agent Skill for analyzing WizTree CSV exports and cleaning Windows disks through staged approval.",
+    "codeRepository": "https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner",
+    "license": "https://opensource.org/licenses/MIT",
+    "programmingLanguage": "PowerShell",
+    "runtimePlatform": "Windows"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="WizTree Disk Cleaner 首页">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span>WizTree Disk Cleaner</span>
+      </a>
+      <nav class="nav-links" aria-label="主要导航">
+        <a href="#safety">安全模型</a>
+        <a href="#workflow">工作流</a>
+        <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/wiki">Wiki</a>
+        <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/discussions">Discussions</a>
+      </nav>
+      <a class="header-cta" href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner">查看 GitHub</a>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> OPEN-SOURCE AGENT SKILL</p>
+          <h1>先审计，<br><span>再清理。</span></h1>
+          <p class="hero-lead">把 WizTree 的空间事实、AI 的判断能力与不可绕过的审批门禁组合起来。每个路径都可见，每次执行都可追踪。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner#安装">开始使用</a>
+            <a class="button secondary" href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/wiki/Getting-Started">阅读指南</a>
+          </div>
+          <div class="install-row" aria-label="克隆命令">
+            <code id="clone-command">git clone https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner.git</code>
+            <button class="copy-button" type="button" data-copy-target="clone-command">复制</button>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="三级风险与审批路径示意图">
+          <div class="visual-label">C:\ DRIVE AUDIT</div>
+          <div class="treemap" aria-hidden="true">
+            <span class="block b1"></span><span class="block b2"></span><span class="block b3"></span>
+            <span class="block b4"></span><span class="block b5"></span><span class="block b6"></span>
+            <span class="audit-line l1"></span><span class="audit-line l2"></span><span class="audit-line l3"></span>
+          </div>
+          <div class="risk-stack">
+            <div class="risk-row safe"><span>01</span><strong>低风险候选</strong><small>仍需确认</small></div>
+            <div class="risk-row review"><span>02</span><strong>调查后选择</strong><small>优先原生清理</small></div>
+            <div class="risk-row protect"><span>03</span><strong>仅报告</strong><small>禁止直接删除</small></div>
+          </div>
+          <div class="plan-chip"><span>PLAN VERIFIED</span><code>sha256: 4f8c…a91d</code></div>
+        </div>
+      </section>
+
+      <section class="proof-strip" aria-label="项目特性">
+        <div><strong>CSV</strong><span>官方导出格式</span></div>
+        <div><strong>3 tiers</strong><span>保守风险分级</span></div>
+        <div><strong>SHA-256</strong><span>计划完整性绑定</span></div>
+        <div><strong>JSONL</strong><span>逐项审计日志</span></div>
+      </section>
+
+      <section class="section" id="safety">
+        <div class="section-heading">
+          <p class="eyebrow">SAFETY MODEL</p>
+          <h2>“可以清理”不是一个布尔值。</h2>
+          <p>同一个大文件，在不同上下文里可能是缓存、工作成果或系统状态。Skill 把不确定性显式保留下来。</p>
+        </div>
+        <div class="tier-grid">
+          <article class="tier-card tier-one">
+            <div class="tier-top"><span class="tier-number">01</span><span class="tier-badge">LOW RISK</span></div>
+            <h3>低风险，也要确认</h3>
+            <p>限定到明确的临时目录与崩溃转储。保留根目录，跳过锁定文件。</p>
+            <ul><li>用户临时目录</li><li>Windows Temp</li><li>CrashDumps</li></ul>
+          </article>
+          <article class="tier-card tier-two">
+            <div class="tier-top"><span class="tier-number">02</span><span class="tier-badge">INVESTIGATE</span></div>
+            <h3>先查归属，再给选择</h3>
+            <p>核实所属软件、最后活动、再生成成本和更安全的原生清理方式。</p>
+            <ul><li>浏览器与开发缓存</li><li>更新与诊断数据</li><li>构建产物和模型缓存</li></ul>
+          </article>
+          <article class="tier-card tier-three">
+            <div class="tier-top"><span class="tier-number">03</span><span class="tier-badge">REPORT ONLY</span></div>
+            <h3>看得见，但不直接删</h3>
+            <p>系统、应用和用户资料默认受到保护，只报告占用与支持的替代方案。</p>
+            <ul><li>Windows 与 Program Files</li><li>用户资料和同步目录</li><li>未知大文件与虚拟磁盘</li></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section workflow-section" id="workflow">
+        <div class="section-heading compact">
+          <p class="eyebrow">CONTROLLED WORKFLOW</p>
+          <h2>七个阶段，没有静默跳步。</h2>
+        </div>
+        <ol class="workflow-list">
+          <li><span>01</span><div><strong>获取当前 CSV</strong><p>使用 WizTree 官方导出，而不是依赖截图猜测。</p></div></li>
+          <li><span>02</span><div><strong>流式分析</strong><p>区分文件和聚合目录，并排除硬链接重复占用。</p></div></li>
+          <li><span>03</span><div><strong>生成三级报告</strong><p>同时输出机器可读 JSON 与用户可读 Markdown。</p></div></li>
+          <li><span>04</span><div><strong>调查 Tier 2</strong><p>优先找到软件或 Windows 提供的原生清理方式。</p></div></li>
+          <li><span>05</span><div><strong>逐项审批</strong><p>路径、动作、预计空间和副作用全部可见。</p></div></li>
+          <li><span>06</span><div><strong>绑定 plan_id</strong><p>任何路径或动作变化都会让旧确认失效。</p></div></li>
+          <li><span>07</span><div><strong>执行并复查</strong><p>记录每个结果，并重新统计真实空间变化。</p></div></li>
+        </ol>
+      </section>
+
+      <section class="section guardrails">
+        <div class="guardrails-copy">
+          <p class="eyebrow">NON-NEGOTIABLE</p>
+          <h2>提示词不能绕过的边界。</h2>
+          <p>危险操作由确定性 PowerShell 校验，不依赖模型“记得小心”。</p>
+          <a class="text-link" href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/wiki/Safety-Model">查看完整安全模型 →</a>
+        </div>
+        <div class="guardrail-list">
+          <div><span>×</span><p><strong>拒绝宽泛路径</strong>相对路径、通配符、驱动器根目录全部失败。</p></div>
+          <div><span>×</span><p><strong>拒绝重解析点</strong>不遍历目录联接、符号链接或其他跳转目标。</p></div>
+          <div><span>×</span><p><strong>拒绝 Tier 3</strong>系统和用户资料无法进入执行计划。</p></div>
+          <div><span>✓</span><p><strong>要求双重确认</strong><code>-Execute</code> 和正确的 <code>plan_id</code> 缺一不可。</p></div>
+        </div>
+      </section>
+
+      <section class="section community">
+        <div class="community-panel">
+          <p class="eyebrow">OPEN SOURCE</p>
+          <h2>让规则变得可审查、可讨论、可改进。</h2>
+          <p>查看实现细节、阅读长篇指南，或分享新的缓存路径证据。新增规则必须说明所有者、风险、恢复方式和测试。</p>
+          <div class="community-links">
+            <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner">Repository <span>↗</span></a>
+            <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/wiki">Wiki <span>↗</span></a>
+            <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/discussions">Discussions <span>↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><strong>WizTree Disk Cleaner</strong><span>MIT licensed · Community maintained</span></div>
+      <p>Not affiliated with or endorsed by WizTree or Antibody Software Limited.</p>
+    </footer>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>
