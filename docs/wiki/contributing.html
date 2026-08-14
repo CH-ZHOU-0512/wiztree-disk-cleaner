@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="WizTree Disk Cleaner Wiki：贡献指南">
+  <title>贡献指南 · WizTree Disk Cleaner Wiki</title>
+  <link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+  <a class="skip-link" href="#wiki-content">跳到主要内容</a>
+  <header class="wiki-header">
+    <a class="wiki-brand" href="../"><span aria-hidden="true">W</span> WizTree Disk Cleaner</a>
+    <div class="wiki-actions">
+      <a href="../">项目主页</a>
+      <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner">GitHub</a>
+      <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/discussions">Discussions</a>
+    </div>
+  </header>
+  <div class="wiki-shell">
+    <aside>
+      <p class="wiki-label">DOCUMENTATION</p>
+      <nav class="wiki-nav" aria-label="Wiki 目录">
+  <a href="index.html">Wiki 首页</a>
+  <a href="getting-started.html">快速开始</a>
+  <a href="safety-model.html">安全模型</a>
+  <a href="cleanup-workflow.html">清理工作流</a>
+  <a href="csv-format.html">CSV 格式</a>
+  <a href="troubleshooting.html">故障排查</a>
+  <a href="contributing.html">贡献指南</a>
+</nav>
+    </aside>
+    <main id="wiki-content" class="markdown-body">
+      <div class="markdown-heading"><h1 class="heading-element">贡献指南</h1><a id="user-content-贡献指南" class="anchor" aria-label="Permalink: 贡献指南" href="#贡献指南"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>感谢改进 WizTree Disk Cleaner。这个项目的首要目标是降低误删除风险，而不是最大化可清理空间。</p> <div class="markdown-heading"><h2 class="heading-element">适合贡献的内容</h2><a id="user-content-适合贡献的内容" class="anchor" aria-label="Permalink: 适合贡献的内容" href="#适合贡献的内容"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <ul> <li>新的可验证缓存路径；</li> <li>更准确的 Tier 分类；</li> <li>WizTree CSV 兼容性；</li> <li>PowerShell 5.1 兼容性；</li> <li>路径规范化、重解析点和审批门禁测试；</li> <li>文档、翻译和隐私提示；</li> <li>报告可读性和无障碍改进。</li> </ul> <div class="markdown-heading"><h2 class="heading-element">新增清理规则的证据要求</h2><a id="user-content-新增清理规则的证据要求" class="anchor" aria-label="Permalink: 新增清理规则的证据要求" href="#新增清理规则的证据要求"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>Pull Request 必须说明：</p> <ol> <li> <strong>所有者</strong>：哪个软件或系统组件创建该路径；</li> <li> <strong>官方依据</strong>：文档、源代码或应用内说明；</li> <li> <strong>风险等级</strong>：为什么是 Tier 1、Tier 2 或 Tier 3；</li> <li> <strong>副作用</strong>：登录、离线、下载、编译或恢复成本；</li> <li> <strong>原生方法</strong>：是否存在官方清理按钮或命令；</li> <li> <strong>路径边界</strong>：用户、版本、配置或安装方式的变化；</li> <li> <strong>测试</strong>：正常路径、缺失路径、重解析点和拒绝场景。</li> </ol> <p>没有充分证据时，使用 Tier 3 或只增加报告提示。</p> <div class="markdown-heading"><h2 class="heading-element">开发检查</h2><a id="user-content-开发检查" class="anchor" aria-label="Permalink: 开发检查" href="#开发检查"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <div class="markdown-heading"><h3 class="heading-element">PowerShell 语法</h3><a id="user-content-powershell-语法" class="anchor" aria-label="Permalink: PowerShell 语法" href="#powershell-语法"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <div class="highlight highlight-source-powershell"><pre><span class="pl-smi">$errors</span> <span class="pl-k">=</span> <span class="pl-k">@</span>() <span class="pl-c1">Get-ChildItem</span> .\scripts <span class="pl-k">-</span>Filter <span class="pl-s"><span class="pl-pds">'</span>*.ps1<span class="pl-pds">'</span></span> <span class="pl-k">|</span> <span class="pl-c1">ForEach-Object</span> {   <span class="pl-smi">$tokens</span> <span class="pl-k">=</span> <span class="pl-c1">$null</span>   <span class="pl-smi">$parseErrors</span> <span class="pl-k">=</span> <span class="pl-c1">$null</span>   [<span class="pl-k">System.Management.Automation.Language.Parser</span>]::ParseFile(     <span class="pl-c1">$_<span class="pl-smi">.FullName</span></span><span class="pl-k">,</span>     [<span class="pl-k">ref</span>]<span class="pl-smi">$tokens</span><span class="pl-k">,</span>     [<span class="pl-k">ref</span>]<span class="pl-smi">$parseErrors</span>   ) <span class="pl-k">|</span> <span class="pl-c1">Out-Null</span>   <span class="pl-smi">$errors</span> <span class="pl-k">+=</span> <span class="pl-smi">$parseErrors</span> } <span class="pl-smi">$errors</span></pre></div> <div class="markdown-heading"><h3 class="heading-element">安全测试原则</h3><a id="user-content-安全测试原则" class="anchor" aria-label="Permalink: 安全测试原则" href="#安全测试原则"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <ul> <li>只在明确创建的隔离测试目录中执行删除测试；</li> <li>测试目录必须位于已知允许的缓存根下；</li> <li>先验证 dry-run，再验证精确 plan ID；</li> <li>验证目标根目录被保留；</li> <li>验证 <code>C:\Windows</code>、驱动器根和用户资料被拒绝；</li> <li>测试完成后移除自己创建的临时数据。</li> </ul> <div class="markdown-heading"><h2 class="heading-element">隐私要求</h2><a id="user-content-隐私要求" class="anchor" aria-label="Permalink: 隐私要求" href="#隐私要求"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>不要提交真实 WizTree CSV、用户名、私人文件名、组织路径、访问令牌或清理审计日志。使用完全虚构的样例数据。</p> <div class="markdown-heading"><h2 class="heading-element">讨论与 PR</h2><a id="user-content-讨论与-pr" class="anchor" aria-label="Permalink: 讨论与 PR" href="#讨论与-pr"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <ul> <li>不确定的设计先发到 <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/discussions/categories/ideas">Ideas</a>。</li> <li>使用小而聚焦的提交。</li> <li>说明变更原因、用户影响和验证方法。</li> <li>不要在同一 PR 混入无关格式化。</li> </ul> <p>项目使用 <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/blob/main/LICENSE">MIT License</a>。提交代码即表示你同意按该许可证发布贡献。</p>
+      <footer>WizTree Disk Cleaner · MIT License · 请勿公开真实 WizTree CSV</footer>
+    </main>
+  </div>
+</body>
+</html>

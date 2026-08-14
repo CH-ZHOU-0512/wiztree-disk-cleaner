@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="WizTree Disk Cleaner Wiki：完整清理工作流">
+  <title>完整清理工作流 · WizTree Disk Cleaner Wiki</title>
+  <link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+  <a class="skip-link" href="#wiki-content">跳到主要内容</a>
+  <header class="wiki-header">
+    <a class="wiki-brand" href="../"><span aria-hidden="true">W</span> WizTree Disk Cleaner</a>
+    <div class="wiki-actions">
+      <a href="../">项目主页</a>
+      <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner">GitHub</a>
+      <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/discussions">Discussions</a>
+    </div>
+  </header>
+  <div class="wiki-shell">
+    <aside>
+      <p class="wiki-label">DOCUMENTATION</p>
+      <nav class="wiki-nav" aria-label="Wiki 目录">
+  <a href="index.html">Wiki 首页</a>
+  <a href="getting-started.html">快速开始</a>
+  <a href="safety-model.html">安全模型</a>
+  <a href="cleanup-workflow.html">清理工作流</a>
+  <a href="csv-format.html">CSV 格式</a>
+  <a href="troubleshooting.html">故障排查</a>
+  <a href="contributing.html">贡献指南</a>
+</nav>
+    </aside>
+    <main id="wiki-content" class="markdown-body">
+      <div class="markdown-heading"><h1 class="heading-element">完整清理工作流</h1><a id="user-content-完整清理工作流" class="anchor" aria-label="Permalink: 完整清理工作流" href="#完整清理工作流"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <div class="markdown-heading"><h2 class="heading-element">阶段 1：获取当前 CSV</h2><a id="user-content-阶段-1获取当前-csv" class="anchor" aria-label="Permalink: 阶段 1：获取当前 CSV" href="#阶段-1获取当前-csv"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>优先使用当前电脑、当前时刻导出的 WizTree CSV。记录：</p> <ul> <li>绝对路径；</li> <li>文件修改时间；</li> <li>扫描的驱动器；</li> <li>是否使用过滤器；</li> <li>是否包含文件和文件夹。</li> </ul> <p>来自另一台电脑的 CSV 只能分析，不能直接用于本机清理。</p> <div class="markdown-heading"><h2 class="heading-element">阶段 2：生成第一份报告</h2><a id="user-content-阶段-2生成第一份报告" class="anchor" aria-label="Permalink: 阶段 2：生成第一份报告" href="#阶段-2生成第一份报告"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>运行 <code>Analyze-WizTreeCsv.ps1</code>。脚本会流式读取 CSV，并输出：</p> <ul> <li>文件、目录和硬链接行数；</li> <li>根据文件行计算的有效分配空间；</li> <li>最大文件和目录；</li> <li>Tier 1、Tier 2 候选分组；</li> <li>Tier 3 大空间证据。</li> </ul> <div class="markdown-heading"><h2 class="heading-element">阶段 3：调查 Tier 2</h2><a id="user-content-阶段-3调查-tier-2" class="anchor" aria-label="Permalink: 阶段 3：调查 Tier 2" href="#阶段-3调查-tier-2"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>针对每个有意义的候选，记录：</p> <table> <thead> <tr> <th>字段</th> <th>需要回答的问题</th> </tr> </thead> <tbody> <tr> <td>所有者</td> <td>哪个软件或 Windows 组件创建它？</td> </tr> <tr> <td>活跃度</td> <td>最近何时修改？是否仍在变化？</td> </tr> <tr> <td>再生成成本</td> <td>删除后要下载、编译或登录吗？</td> </tr> <tr> <td>原生方法</td> <td>软件是否提供清理按钮或命令？</td> </tr> <tr> <td>恢复方式</td> <td>是否有备份、回收站或重新生成路径？</td> </tr> <tr> <td>建议</td> <td>保留、清理一部分、全部清理，还是迁移？</td> </tr> </tbody> </table> <div class="markdown-heading"><h2 class="heading-element">阶段 4：逐项审批</h2><a id="user-content-阶段-4逐项审批" class="anchor" aria-label="Permalink: 阶段 4：逐项审批" href="#阶段-4逐项审批"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>从 <code>assets/approval-manifest.example.json</code> 创建清单。每项必须包含：</p> <ul> <li>精确路径；</li> <li> <code>clear_directory_contents</code> 或 <code>delete_file</code>；</li> <li>Tier 1 或 Tier 2；</li> <li> <code>approved: true</code>；</li> <li>人类可以理解的原因。</li> </ul> <p>不要把报告中的所有复选框默认选中。</p> <div class="markdown-heading"><h2 class="heading-element">阶段 5：创建 dry-run 计划</h2><a id="user-content-阶段-5创建-dry-run-计划" class="anchor" aria-label="Permalink: 阶段 5：创建 dry-run 计划" href="#阶段-5创建-dry-run-计划"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <div class="highlight highlight-source-powershell"><pre>powershell <span class="pl-k">-</span>NoProfile <span class="pl-k">-</span>ExecutionPolicy Bypass <span class="pl-k">`</span>   <span class="pl-k">-</span>File .<span class="pl-c1">\scripts\New-CleanupPlan.ps1</span> <span class="pl-k">`</span>   <span class="pl-k">-</span>ApprovalFile <span class="pl-s"><span class="pl-pds">'</span>D:\disk-reports\approved.json<span class="pl-pds">'</span></span> <span class="pl-k">`</span>   <span class="pl-k">-</span>PlanFile <span class="pl-s"><span class="pl-pds">'</span>D:\disk-reports\cleanup-plan.json<span class="pl-pds">'</span></span></pre></div> <p>脚本会：</p> <ol> <li>规范化路径；</li> <li>拒绝范围错误和受保护类别；</li> <li>估算字节；</li> <li>输出 plan ID；</li> <li>明确说明尚未删除内容。</li> </ol> <p>如果有一项被拒绝，不会生成部分执行计划。先修正或移除拒绝项，再重新生成。</p> <div class="markdown-heading"><h2 class="heading-element">阶段 6：确认并执行</h2><a id="user-content-阶段-6确认并执行" class="anchor" aria-label="Permalink: 阶段 6：确认并执行" href="#阶段-6确认并执行"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>先省略 <code>-Execute</code> 再次 dry-run：</p> <div class="highlight highlight-source-powershell"><pre>powershell <span class="pl-k">-</span>NoProfile <span class="pl-k">-</span>ExecutionPolicy Bypass <span class="pl-k">`</span>   <span class="pl-k">-</span>File .<span class="pl-c1">\scripts\Invoke-ApprovedCleanup.ps1</span> <span class="pl-k">`</span>   <span class="pl-k">-</span>PlanFile <span class="pl-s"><span class="pl-pds">'</span>D:\disk-reports\cleanup-plan.json<span class="pl-pds">'</span></span></pre></div> <p>把显示的路径、总空间和 <code>plan_id</code> 展示给用户。用户确认精确 ID 后：</p> <div class="highlight highlight-source-powershell"><pre>powershell <span class="pl-k">-</span>NoProfile <span class="pl-k">-</span>ExecutionPolicy Bypass <span class="pl-k">`</span>   <span class="pl-k">-</span>File .<span class="pl-c1">\scripts\Invoke-ApprovedCleanup.ps1</span> <span class="pl-k">`</span>   <span class="pl-k">-</span>PlanFile <span class="pl-s"><span class="pl-pds">'</span>D:\disk-reports\cleanup-plan.json<span class="pl-pds">'</span></span> <span class="pl-k">`</span>   <span class="pl-k">-</span>ConfirmPlanId <span class="pl-s"><span class="pl-pds">'</span>&lt;confirmed-plan-id&gt;<span class="pl-pds">'</span></span> <span class="pl-k">`</span>   <span class="pl-k">-</span>Execute</pre></div> <div class="markdown-heading"><h2 class="heading-element">阶段 7：复查</h2><a id="user-content-阶段-7复查" class="anchor" aria-label="Permalink: 阶段 7：复查" href="#阶段-7复查"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>执行完成后：</p> <ol> <li>查看结果 JSON；</li> <li>查看 JSONL 审计日志；</li> <li>将成功、跳过、失败写回 Markdown；</li> <li>区分“预计删除字节”和“实际可用空间变化”；</li> <li>重新导出 WizTree CSV；</li> <li>再决定是否进入 Tier 2 下一轮。</li> </ol> <p>后台程序会同时写入磁盘，所以实际可用空间变化不一定等于删除文件大小。</p>
+      <footer>WizTree Disk Cleaner · MIT License · 请勿公开真实 WizTree CSV</footer>
+    </main>
+  </div>
+</body>
+</html>

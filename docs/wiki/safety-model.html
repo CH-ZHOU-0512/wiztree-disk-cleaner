@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="WizTree Disk Cleaner Wiki：安全模型">
+  <title>安全模型 · WizTree Disk Cleaner Wiki</title>
+  <link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+  <a class="skip-link" href="#wiki-content">跳到主要内容</a>
+  <header class="wiki-header">
+    <a class="wiki-brand" href="../"><span aria-hidden="true">W</span> WizTree Disk Cleaner</a>
+    <div class="wiki-actions">
+      <a href="../">项目主页</a>
+      <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner">GitHub</a>
+      <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/discussions">Discussions</a>
+    </div>
+  </header>
+  <div class="wiki-shell">
+    <aside>
+      <p class="wiki-label">DOCUMENTATION</p>
+      <nav class="wiki-nav" aria-label="Wiki 目录">
+  <a href="index.html">Wiki 首页</a>
+  <a href="getting-started.html">快速开始</a>
+  <a href="safety-model.html">安全模型</a>
+  <a href="cleanup-workflow.html">清理工作流</a>
+  <a href="csv-format.html">CSV 格式</a>
+  <a href="troubleshooting.html">故障排查</a>
+  <a href="contributing.html">贡献指南</a>
+</nav>
+    </aside>
+    <main id="wiki-content" class="markdown-body">
+      <div class="markdown-heading"><h1 class="heading-element">安全模型</h1><a id="user-content-安全模型" class="anchor" aria-label="Permalink: 安全模型" href="#安全模型"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>删除是不可逆或难以恢复的操作，因此本项目不把安全仅交给提示词。AI 负责分析和解释，PowerShell 负责确定性的路径、等级和计划校验。</p> <div class="markdown-heading"><h2 class="heading-element">三级风险</h2><a id="user-content-三级风险" class="anchor" aria-label="Permalink: 三级风险" href="#三级风险"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <div class="markdown-heading"><h3 class="heading-element">Tier 1：低风险，但仍需确认</h3><a id="user-content-tier-1低风险但仍需确认" class="anchor" aria-label="Permalink: Tier 1：低风险，但仍需确认" href="#tier-1低风险但仍需确认"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>只允许范围明确、可再生成、通常不承载用户工作成果的内容，例如：</p> <ul> <li> <code>%LOCALAPPDATA%\Temp</code> 的内容；</li> <li> <code>C:\Windows\Temp</code> 中未锁定的内容；</li> <li>用户 <code>AppData\Local\CrashDumps</code>。</li> </ul> <p>限制：</p> <ul> <li>用户必须逐项批准；</li> <li> <code>clear_directory_contents</code> 保留根目录；</li> <li>锁定文件失败后跳过并记录；</li> <li>路径身份不明确时升级到 Tier 2。</li> </ul> <div class="markdown-heading"><h3 class="heading-element">Tier 2：调查后给选择</h3><a id="user-content-tier-2调查后给选择" class="anchor" aria-label="Permalink: Tier 2：调查后给选择" href="#tier-2调查后给选择"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>可能包括：</p> <ul> <li>浏览器、着色器和应用缓存；</li> <li>npm、pip、NuGet、Gradle 等开发缓存；</li> <li>Windows Update、Delivery Optimization 和诊断数据；</li> <li>回收站、旧日志、安装包、构建产物和模型缓存；</li> <li>虚拟机和容器数据。</li> </ul> <p>必须调查：</p> <ol> <li>谁创建并使用这些文件；</li> <li>文件是否仍在变化；</li> <li>清理后是否需要重新下载或重新登录；</li> <li>是否有软件原生清理命令；</li> <li>是否有备份或可恢复方式。</li> </ol> <p>Windows Update、Delivery Optimization 和回收站等类别虽然是 Tier 2，但原始文件删除仍会被阻止，必须使用 Windows 支持的方法。</p> <div class="markdown-heading"><h3 class="heading-element">Tier 3：只报告</h3><a id="user-content-tier-3只报告" class="anchor" aria-label="Permalink: Tier 3：只报告" href="#tier-3只报告"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>任何 Tier 3 都不能进入执行计划，包括：</p> <ul> <li> <code>Windows</code>、<code>Program Files</code>、<code>ProgramData</code>；</li> <li> <code>System Volume Information</code>、恢复和启动内容；</li> <li>用户 Desktop、Documents、Downloads、Pictures、Music、Videos；</li> <li>OneDrive 等同步根目录；</li> <li>源码、数据库、邮件、聊天记录、凭据、虚拟磁盘；</li> <li>pagefile、hiberfil、驱动存储和未知大文件。</li> </ul> <p>可以提供 Windows 设置、卸载器或迁移建议，但不能直接删除。</p> <div class="markdown-heading"><h2 class="heading-element">路径门禁</h2><a id="user-content-路径门禁" class="anchor" aria-label="Permalink: 路径门禁" href="#路径门禁"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>执行计划只接受：</p> <ul> <li>绝对本地路径；</li> <li>严格位于 <code>allowed_root</code> 下的路径；</li> <li>不包含 <code>*</code>、<code>?</code>、<code>[</code>、<code>]</code> 的路径；</li> <li>当前真实存在的单一文件或目录；</li> <li>不是符号链接、目录联接或其他重解析点的根目录；</li> <li>通过内部分类器验证为 Tier 1 或允许原始清理的 Tier 2。</li> </ul> <div class="markdown-heading"><h2 class="heading-element">plan_id</h2><a id="user-content-plan_id" class="anchor" aria-label="Permalink: plan_id" href="#plan_id"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>计划 ID 是以下内容的 SHA-256 摘要：</p> <ul> <li>规范化后的允许根目录；</li> <li>每个规范化目标路径；</li> <li>每个操作；</li> <li>每个风险等级。</li> </ul> <p>修改任何一项都会生成不同 ID。执行器会重新计算 ID，并要求：</p> <pre lang="text"><code>-Execute + 正确的 -ConfirmPlanId </code></pre> <p>缺少任意一项都只会 dry-run 或直接失败。</p> <div class="markdown-heading"><h2 class="heading-element">递归清理边界</h2><a id="user-content-递归清理边界" class="anchor" aria-label="Permalink: 递归清理边界" href="#递归清理边界"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>执行 <code>clear_directory_contents</code> 时：</p> <ul> <li>根目录本身被保留；</li> <li>每个子项再次检查是否仍位于边界内；</li> <li>遇到重解析点会跳过，不会跟随到另一个位置；</li> <li>每个成功、跳过和失败都会写入 JSONL 审计日志。</li> </ul> <div class="markdown-heading"><h2 class="heading-element">威胁模型</h2><a id="user-content-威胁模型" class="anchor" aria-label="Permalink: 威胁模型" href="#威胁模型"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>本项目主要防止：</p> <ul> <li>AI 根据文件大小过度推断；</li> <li>用户的一句宽泛授权被扩大解释；</li> <li>通配符或相对路径导致范围扩大；</li> <li>计划展示后被静默修改；</li> <li>目录联接把删除引向批准范围外；</li> <li>CSV 来自另一台电脑却在当前电脑执行；</li> <li>Tier 3 被错误降级。</li> </ul> <p>它不能防止管理员主动修改脚本、伪造输入或绕开 Skill 直接执行其他删除命令。</p>
+      <footer>WizTree Disk Cleaner · MIT License · 请勿公开真实 WizTree CSV</footer>
+    </main>
+  </div>
+</body>
+</html>
