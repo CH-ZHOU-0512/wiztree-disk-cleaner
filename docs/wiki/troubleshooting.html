@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="WizTree Disk Cleaner Wiki：故障排查">
+  <title>故障排查 · WizTree Disk Cleaner Wiki</title>
+  <link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+  <a class="skip-link" href="#wiki-content">跳到主要内容</a>
+  <header class="wiki-header">
+    <a class="wiki-brand" href="../"><span aria-hidden="true">W</span> WizTree Disk Cleaner</a>
+    <div class="wiki-actions">
+      <a href="../">项目主页</a>
+      <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner">GitHub</a>
+      <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/discussions">Discussions</a>
+    </div>
+  </header>
+  <div class="wiki-shell">
+    <aside>
+      <p class="wiki-label">DOCUMENTATION</p>
+      <nav class="wiki-nav" aria-label="Wiki 目录">
+  <a href="index.html">Wiki 首页</a>
+  <a href="getting-started.html">快速开始</a>
+  <a href="safety-model.html">安全模型</a>
+  <a href="cleanup-workflow.html">清理工作流</a>
+  <a href="csv-format.html">CSV 格式</a>
+  <a href="troubleshooting.html">故障排查</a>
+  <a href="contributing.html">贡献指南</a>
+</nav>
+    </aside>
+    <main id="wiki-content" class="markdown-body">
+      <div class="markdown-heading"><h1 class="heading-element">故障排查</h1><a id="user-content-故障排查" class="anchor" aria-label="Permalink: 故障排查" href="#故障排查"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <div class="markdown-heading"><h2 class="heading-element">找不到 WizTree 可执行文件</h2><a id="user-content-找不到-wiztree-可执行文件" class="anchor" aria-label="Permalink: 找不到 WizTree 可执行文件" href="#找不到-wiztree-可执行文件"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>错误：</p> <pre lang="text"><code>WizTree executable was not found. </code></pre> <p>显式指定路径：</p> <div class="highlight highlight-source-powershell"><pre>.<span class="pl-c1">\scripts\Export-WizTree.ps1</span> <span class="pl-k">`</span>   <span class="pl-k">-</span>WizTreePath <span class="pl-s"><span class="pl-pds">'</span>D:\Tools\WizTree\WizTree64.exe<span class="pl-pds">'</span></span> <span class="pl-k">`</span>   <span class="pl-k">-</span>ScanPath <span class="pl-s"><span class="pl-pds">'</span>C:<span class="pl-pds">'</span></span> <span class="pl-k">`</span>   <span class="pl-k">-</span>OutputCsv <span class="pl-s"><span class="pl-pds">'</span>D:\disk-reports\c-drive.csv<span class="pl-pds">'</span></span></pre></div> <p>本项目不会自动下载或安装 WizTree。</p> <div class="markdown-heading"><h2 class="heading-element">管理员权限提示</h2><a id="user-content-管理员权限提示" class="anchor" aria-label="Permalink: 管理员权限提示" href="#管理员权限提示"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>默认导出请求 <code>/admin=1</code>，以便 WizTree 使用快速 NTFS MFT 扫描。添加 <code>-NoAdmin</code> 可以禁用，但扫描可能更慢或看到的数据不同。</p> <div class="markdown-heading"><h2 class="heading-element">CSV 缺少必需列</h2><a id="user-content-csv-缺少必需列" class="anchor" aria-label="Permalink: CSV 缺少必需列" href="#csv-缺少必需列"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>确认导出的是 WizTree 文件/目录数据，不是文件类型汇总；基础列必须包含：</p> <pre lang="text"><code>File Name, Size, Allocated, Modified, Attributes, Files, Folders </code></pre> <p>重新扫描并导出，不要手工重命名列。</p> <div class="markdown-heading"><h2 class="heading-element">报告显示 ParseWarnings</h2><a id="user-content-报告显示-parsewarnings" class="anchor" aria-label="Permalink: 报告显示 ParseWarnings" href="#报告显示-parsewarnings"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>可能原因：</p> <ul> <li>某行路径为空；</li> <li> <code>Allocated</code> 不是整数；</li> <li>CSV 被电子表格软件修改；</li> <li>编码或引号结构损坏。</li> </ul> <p>保留原始 CSV，使用文本编辑器检查警告附近的数据。不要为了消除警告而猜测数值。</p> <div class="markdown-heading"><h2 class="heading-element">审批项被拒绝</h2><a id="user-content-审批项被拒绝" class="anchor" aria-label="Permalink: 审批项被拒绝" href="#审批项被拒绝"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>常见原因：</p> <ul> <li>路径不存在或已经变化；</li> <li>不是绝对路径；</li> <li>包含通配符；</li> <li>目标等于允许根目录；</li> <li>声明的 Tier 与内部分类不一致；</li> <li>类别要求 Windows 或应用原生清理；</li> <li>路径是重解析点；</li> <li>目标属于 Tier 3。</li> </ul> <p>不要通过扩大 <code>allowed_root</code> 或降低 Tier 来绕过拒绝。先确认目标身份和正确处理方法。</p> <div class="markdown-heading"><h2 class="heading-element">plan_id 不匹配</h2><a id="user-content-plan_id-不匹配" class="anchor" aria-label="Permalink: plan_id 不匹配" href="#plan_id-不匹配"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>计划内容、允许根目录、路径、动作或 Tier 已发生变化。重新运行 <code>New-CleanupPlan.ps1</code>，向用户展示新计划并重新确认。</p> <div class="markdown-heading"><h2 class="heading-element">有文件无法删除</h2><a id="user-content-有文件无法删除" class="anchor" aria-label="Permalink: 有文件无法删除" href="#有文件无法删除"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>锁定文件会记录为失败，不会强制终止所属应用或服务。建议：</p> <ol> <li>查看审计日志中的确切路径和错误；</li> <li>正常关闭所属软件；</li> <li>使用软件原生清理功能；</li> <li>重新生成一份当前计划；</li> <li>不要使用强制终止系统服务作为默认解决方式。</li> </ol> <div class="markdown-heading"><h2 class="heading-element">实际释放空间小于估算</h2><a id="user-content-实际释放空间小于估算" class="anchor" aria-label="Permalink: 实际释放空间小于估算" href="#实际释放空间小于估算"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>可能原因：</p> <ul> <li>文件被锁定；</li> <li>后台程序同时写入新数据；</li> <li>文件系统延迟更新；</li> <li>删除的文件进入了其他保留机制；</li> <li>硬链接或稀疏文件的逻辑大小与实际占用不同。</li> </ul> <p>以重新扫描后的 WizTree 结果为准，不要只依赖单次空闲空间差值。</p> <div class="markdown-heading"><h2 class="heading-element">PowerShell 执行策略阻止脚本</h2><a id="user-content-powershell-执行策略阻止脚本" class="anchor" aria-label="Permalink: PowerShell 执行策略阻止脚本" href="#powershell-执行策略阻止脚本"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>示例使用 <code>-ExecutionPolicy Bypass</code> 只影响当前新建的 PowerShell 进程，不修改全局策略。也可以先审查脚本，再根据组织政策使用允许的签名或执行方式。</p> <div class="markdown-heading"><h2 class="heading-element">仍然无法解决</h2><a id="user-content-仍然无法解决" class="anchor" aria-label="Permalink: 仍然无法解决" href="#仍然无法解决"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>在 <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/discussions/categories/q-a">Q&amp;A Discussions</a> 提问。提交前删除用户名、完整路径和其他隐私数据，不要上传真实 CSV。</p>
+      <footer>WizTree Disk Cleaner · MIT License · 请勿公开真实 WizTree CSV</footer>
+    </main>
+  </div>
+</body>
+</html>

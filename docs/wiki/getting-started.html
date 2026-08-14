@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="WizTree Disk Cleaner Wiki：快速开始">
+  <title>快速开始 · WizTree Disk Cleaner Wiki</title>
+  <link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+  <a class="skip-link" href="#wiki-content">跳到主要内容</a>
+  <header class="wiki-header">
+    <a class="wiki-brand" href="../"><span aria-hidden="true">W</span> WizTree Disk Cleaner</a>
+    <div class="wiki-actions">
+      <a href="../">项目主页</a>
+      <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner">GitHub</a>
+      <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/discussions">Discussions</a>
+    </div>
+  </header>
+  <div class="wiki-shell">
+    <aside>
+      <p class="wiki-label">DOCUMENTATION</p>
+      <nav class="wiki-nav" aria-label="Wiki 目录">
+  <a href="index.html">Wiki 首页</a>
+  <a href="getting-started.html">快速开始</a>
+  <a href="safety-model.html">安全模型</a>
+  <a href="cleanup-workflow.html">清理工作流</a>
+  <a href="csv-format.html">CSV 格式</a>
+  <a href="troubleshooting.html">故障排查</a>
+  <a href="contributing.html">贡献指南</a>
+</nav>
+    </aside>
+    <main id="wiki-content" class="markdown-body">
+      <div class="markdown-heading"><h1 class="heading-element">快速开始</h1><a id="user-content-快速开始" class="anchor" aria-label="Permalink: 快速开始" href="#快速开始"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>本页帮助你从零生成第一份磁盘清理报告。完成本页不会删除任何文件。</p> <div class="markdown-heading"><h2 class="heading-element">1. 准备环境</h2><a id="user-content-1-准备环境" class="anchor" aria-label="Permalink: 1. 准备环境" href="#1-准备环境"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>需要：</p> <ul> <li>Windows 10 或 Windows 11；</li> <li>Windows PowerShell 5.1 或更高版本；</li> <li>用户自行安装或下载的 WizTree；</li> <li>支持 Agent Skills 的 AI 工具，或能够完整读取 <code>SKILL.md</code> 的 Agent。</li> </ul> <p>克隆仓库：</p> <div class="highlight highlight-source-powershell"><pre>git clone https:<span class="pl-k">//</span><span class="pl-c1">github.com</span><span class="pl-k">/</span>CH<span class="pl-k">-</span>ZHOU<span class="pl-k">-</span><span class="pl-c1">0512</span><span class="pl-k">/</span>wiztree<span class="pl-k">-</span>disk<span class="pl-k">-</span>cleaner.git <span class="pl-c1">Set-Location</span> .\wiztree<span class="pl-k">-</span>disk<span class="pl-k">-</span>cleaner</pre></div> <div class="markdown-heading"><h2 class="heading-element">2. 加载 Skill</h2><a id="user-content-2-加载-skill" class="anchor" aria-label="Permalink: 2. 加载 Skill" href="#2-加载-skill"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>在支持 Agent Skills 的工具中导入整个仓库目录。以 Codex 为例，可以显式调用：</p> <pre lang="text"><code>$wiztree-disk-cleaner 分析我的 C 盘 WizTree CSV，先只生成报告，不做清理 </code></pre> <p>如果工具不能自动发现 Skill，请要求它先完整读取根目录的 <code>SKILL.md</code>，再继续。</p> <div class="markdown-heading"><h2 class="heading-element">3. 导出 CSV</h2><a id="user-content-3-导出-csv" class="anchor" aria-label="Permalink: 3. 导出 CSV" href="#3-导出-csv"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <div class="markdown-heading"><h3 class="heading-element">图形界面</h3><a id="user-content-图形界面" class="anchor" aria-label="Permalink: 图形界面" href="#图形界面"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <ol> <li>打开 WizTree。</li> <li>扫描 <code>C:</code>。</li> <li>确保导出包含文件和文件夹，且没有意外的筛选条件。</li> <li>按 <code>Ctrl+Alt+E</code> 导出 CSV。</li> </ol> <div class="markdown-heading"><h3 class="heading-element">PowerShell 辅助脚本</h3><a id="user-content-powershell-辅助脚本" class="anchor" aria-label="Permalink: PowerShell 辅助脚本" href="#powershell-辅助脚本"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <div class="highlight highlight-source-powershell"><pre>powershell <span class="pl-k">-</span>NoProfile <span class="pl-k">-</span>ExecutionPolicy Bypass <span class="pl-k">`</span>   <span class="pl-k">-</span>File .<span class="pl-c1">\scripts\Export-WizTree.ps1</span> <span class="pl-k">`</span>   <span class="pl-k">-</span>ScanPath <span class="pl-s"><span class="pl-pds">'</span>C:<span class="pl-pds">'</span></span> <span class="pl-k">`</span>   <span class="pl-k">-</span>OutputCsv <span class="pl-s"><span class="pl-pds">'</span>D:\disk-reports\c-drive.csv<span class="pl-pds">'</span></span></pre></div> <p>如果不希望出现管理员权限请求，添加 <code>-NoAdmin</code>。非管理员模式通常扫描更慢。</p> <div class="markdown-heading"><h2 class="heading-element">4. 生成分析报告</h2><a id="user-content-4-生成分析报告" class="anchor" aria-label="Permalink: 4. 生成分析报告" href="#4-生成分析报告"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <div class="highlight highlight-source-powershell"><pre>powershell <span class="pl-k">-</span>NoProfile <span class="pl-k">-</span>ExecutionPolicy Bypass <span class="pl-k">`</span>   <span class="pl-k">-</span>File .\scripts\Analyze<span class="pl-k">-</span>WizTreeCsv.ps1 <span class="pl-k">`</span>   <span class="pl-k">-</span>CsvPath <span class="pl-s"><span class="pl-pds">'</span>D:\disk-reports\c-drive.csv<span class="pl-pds">'</span></span> <span class="pl-k">`</span>   <span class="pl-k">-</span>OutputDirectory <span class="pl-s"><span class="pl-pds">'</span>D:\disk-reports\analysis<span class="pl-pds">'</span></span></pre></div> <p>输出文件：</p> <ul> <li> <code>wiztree-analysis.json</code>：机器可读的统计与候选分组；</li> <li> <code>wiztree-cleanup-report.md</code>：用户可读的三级清理报告。</li> </ul> <div class="markdown-heading"><h2 class="heading-element">5. 审阅第一份报告</h2><a id="user-content-5-审阅第一份报告" class="anchor" aria-label="Permalink: 5. 审阅第一份报告" href="#5-审阅第一份报告"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>重点检查：</p> <ul> <li>CSV 是否来自当前电脑和当前磁盘状态；</li> <li>Tier 1 的根路径是否准确；</li> <li>是否存在仍在使用或不断变化的文件；</li> <li>大文件是否属于用户工作成果；</li> <li>Tier 2 是否有软件原生清理方法。</li> </ul> <p>此时不要创建 <code>-Execute</code> 命令。下一步请阅读<a href="cleanup-workflow.html">完整清理工作流</a>。</p> <div class="markdown-heading"><h2 class="heading-element">常见第一条提示词</h2><a id="user-content-常见第一条提示词" class="anchor" aria-label="Permalink: 常见第一条提示词" href="#常见第一条提示词"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <pre lang="text"><code>使用 wiztree-disk-cleaner：读取 D:\disk-reports\c-drive.csv，生成报告； 先核实 Tier 1 的确切路径和预计空间，不要删除任何内容。 </code></pre>
+      <footer>WizTree Disk Cleaner · MIT License · 请勿公开真实 WizTree CSV</footer>
+    </main>
+  </div>
+</body>
+</html>

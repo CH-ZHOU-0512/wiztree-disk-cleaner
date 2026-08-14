@@ -1,0 +1,53 @@
+:root {
+  color-scheme: dark;
+  --bg: #030914;
+  --panel: #0b1a2a;
+  --line: rgba(139, 186, 224, 0.18);
+  --text: #f4f8fb;
+  --muted: #9db1c3;
+  --cyan: #37d6c0;
+  --blue: #7ab8ff;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: radial-gradient(circle at 80% 0, rgba(55, 214, 192, .08), transparent 32rem), var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.7; }
+a { color: var(--blue); }
+code, pre { font-family: "SFMono-Regular", Consolas, monospace; }
+.skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 10; padding: .7rem 1rem; border-radius: 8px; background: var(--cyan); color: #031713; }
+.skip-link:focus { top: 1rem; }
+.wiki-header { min-height: 72px; padding: 0 max(1rem, calc((100vw - 1180px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 2rem; border-bottom: 1px solid var(--line); }
+.wiki-brand { color: var(--text); text-decoration: none; font-weight: 760; }
+.wiki-brand span { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-right: .6rem; border: 1px solid var(--cyan); border-radius: 9px; color: var(--cyan); }
+.wiki-actions { display: flex; gap: 1.2rem; font-size: .88rem; }
+.wiki-actions a { color: var(--muted); text-decoration: none; }
+.wiki-shell { width: min(calc(100% - 2rem), 1180px); margin: 0 auto; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 4rem; padding: 3rem 0 6rem; }
+aside { position: sticky; top: 1.5rem; align-self: start; }
+.wiki-label { margin: 0 0 1rem; color: var(--cyan); font: 800 .7rem/1 monospace; letter-spacing: .14em; }
+.wiki-nav { display: grid; }
+.wiki-nav a { padding: .55rem .7rem; border-left: 1px solid var(--line); color: var(--muted); text-decoration: none; font-size: .9rem; }
+.wiki-nav a:hover, .wiki-nav a:focus-visible { border-color: var(--cyan); background: rgba(55, 214, 192, .05); color: var(--text); }
+.markdown-body { min-width: 0; }
+.markdown-body h1 { margin: 0 0 2rem; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; letter-spacing: -.055em; }
+.markdown-body h2 { margin-top: 3rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); font-size: 1.65rem; }
+.markdown-body h3 { margin-top: 2rem; }
+.markdown-body p, .markdown-body li { color: #bfd0dd; }
+.markdown-body strong { color: var(--text); }
+.markdown-body a { color: var(--cyan); }
+.markdown-body blockquote { margin: 1.5rem 0; padding: .6rem 1rem; border-left: 3px solid var(--cyan); background: rgba(55, 214, 192, .05); }
+.markdown-body pre { padding: 1rem; overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: #06101c; }
+.markdown-body code { padding: .12rem .35rem; border-radius: 5px; background: rgba(122, 184, 255, .09); color: #d7e8f5; }
+.markdown-body pre code { padding: 0; background: transparent; }
+.markdown-body table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; }
+.markdown-body th, .markdown-body td { padding: .65rem .75rem; border: 1px solid var(--line); text-align: left; }
+.markdown-body th { background: var(--panel); }
+.markdown-body footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
+.octicon, .anchor { display: none; }
+
+@media (max-width: 760px) {
+  .wiki-actions { display: none; }
+  .wiki-shell { grid-template-columns: 1fr; gap: 2rem; padding-top: 2rem; }
+  aside { position: static; }
+  .wiki-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .markdown-body h1 { font-size: clamp(2.5rem, 13vw, 4rem); }
+}

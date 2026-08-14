@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="WizTree Disk Cleaner Wiki：WizTree CSV 格式">
+  <title>WizTree CSV 格式 · WizTree Disk Cleaner Wiki</title>
+  <link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+  <a class="skip-link" href="#wiki-content">跳到主要内容</a>
+  <header class="wiki-header">
+    <a class="wiki-brand" href="../"><span aria-hidden="true">W</span> WizTree Disk Cleaner</a>
+    <div class="wiki-actions">
+      <a href="../">项目主页</a>
+      <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner">GitHub</a>
+      <a href="https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/discussions">Discussions</a>
+    </div>
+  </header>
+  <div class="wiki-shell">
+    <aside>
+      <p class="wiki-label">DOCUMENTATION</p>
+      <nav class="wiki-nav" aria-label="Wiki 目录">
+  <a href="index.html">Wiki 首页</a>
+  <a href="getting-started.html">快速开始</a>
+  <a href="safety-model.html">安全模型</a>
+  <a href="cleanup-workflow.html">清理工作流</a>
+  <a href="csv-format.html">CSV 格式</a>
+  <a href="troubleshooting.html">故障排查</a>
+  <a href="contributing.html">贡献指南</a>
+</nav>
+    </aside>
+    <main id="wiki-content" class="markdown-body">
+      <div class="markdown-heading"><h1 class="heading-element">WizTree CSV 格式</h1><a id="user-content-wiztree-csv-格式" class="anchor" aria-label="Permalink: WizTree CSV 格式" href="#wiztree-csv-格式"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>本项目依据 WizTree 官方 CSV 导出格式解析数据。</p> <div class="markdown-heading"><h2 class="heading-element">基础列</h2><a id="user-content-基础列" class="anchor" aria-label="Permalink: 基础列" href="#基础列"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <pre lang="text"><code>File Name, Size, Allocated, Modified, Attributes, Files, Folders </code></pre> <p>脚本按列名读取，因此允许新版本附加额外列。</p> <div class="markdown-heading"><h2 class="heading-element">文件和目录</h2><a id="user-content-文件和目录" class="anchor" aria-label="Permalink: 文件和目录" href="#文件和目录"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <ul> <li>目录的 <code>File Name</code> 以反斜杠 <code>\</code> 结尾。</li> <li>目录的 <code>Size</code> 和 <code>Allocated</code> 包含其所有子项。</li> <li>文件行描述单个文件。</li> </ul> <p>不能把所有目录的 <code>Allocated</code> 相加，因为父目录和子目录会重复计算同一批文件。本项目使用文件行计算有效总空间，目录行只用于排名和上下文。</p> <div class="markdown-heading"><h2 class="heading-element">硬链接</h2><a id="user-content-硬链接" class="anchor" aria-label="Permalink: 硬链接" href="#硬链接"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>WizTree 会在非零 <code>Allocated</code> 数字前添加一个前导零，表示该文件是硬链接，不应再次计入磁盘占用。</p> <p>示例：</p> <pre lang="text"><code>普通文件:  4096 硬链接:   04096 </code></pre> <p>分析器保留原始文本，识别前导零后把该行的有效分配空间记为零。</p> <div class="markdown-heading"><h2 class="heading-element">修改时间</h2><a id="user-content-修改时间" class="anchor" aria-label="Permalink: 修改时间" href="#修改时间"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <p>默认格式为：</p> <pre lang="text"><code>yyyy/MM/dd HH:mm:ss </code></pre> <p>辅助导出脚本使用 <code>/exportUTCTime=1</code>，便于跨时区比较。如果手工导出使用本地时间，应在报告中注明。</p> <div class="markdown-heading"><h2 class="heading-element">推荐导出</h2><a id="user-content-推荐导出" class="anchor" aria-label="Permalink: 推荐导出" href="#推荐导出"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <div class="highlight highlight-source-powershell"><pre><span class="pl-c1">WizTree64.exe</span> <span class="pl-s"><span class="pl-pds">"</span>C:<span class="pl-pds">"</span></span> <span class="pl-k">`</span>   <span class="pl-k">/</span>export<span class="pl-k">=</span><span class="pl-s"><span class="pl-pds">"</span>D:\disk-reports\c-drive.csv<span class="pl-pds">"</span></span> <span class="pl-k">`</span>   <span class="pl-k">/</span>admin<span class="pl-k">=</span><span class="pl-c1">1</span> <span class="pl-k">`</span>   <span class="pl-k">/</span>exportfolders<span class="pl-k">=</span><span class="pl-c1">1</span> <span class="pl-k">`</span>   <span class="pl-k">/</span>exportfiles<span class="pl-k">=</span><span class="pl-c1">1</span> <span class="pl-k">`</span>   <span class="pl-k">/</span>sortby<span class="pl-k">=</span><span class="pl-c1">2</span> <span class="pl-k">`</span>   <span class="pl-k">/</span>exportUTCTime<span class="pl-k">=</span><span class="pl-c1">1</span> <span class="pl-k">`</span>   <span class="pl-k">/</span>exportdrivecapacity<span class="pl-k">=</span><span class="pl-c1">1</span></pre></div> <p>建议：</p> <ul> <li>同时导出文件和目录；</li> <li>避免未记录的 include/exclude 过滤；</li> <li>保留 CSV 原文件，不直接修改；</li> <li>不要将包含真实路径的 CSV 提交到 Git。</li> </ul> <div class="markdown-heading"><h2 class="heading-element">官方资料</h2><a id="user-content-官方资料" class="anchor" aria-label="Permalink: 官方资料" href="#官方资料"><span aria-hidden="true" class="octicon octicon-link"></span></a></div> <ul> <li><a href="https://www.diskanalyzer.com/guide#exporting-wiztree-file-data-to-csv-file" rel="nofollow">WizTree CSV 导出说明</a></li> <li><a href="https://www.diskanalyzer.com/guide#command-line-csv-export" rel="nofollow">WizTree 命令行导出说明</a></li> </ul>
+      <footer>WizTree Disk Cleaner · MIT License · 请勿公开真实 WizTree CSV</footer>
+    </main>
+  </div>
+</body>
+</html>
