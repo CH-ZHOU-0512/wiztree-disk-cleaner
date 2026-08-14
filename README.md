@@ -4,6 +4,8 @@
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE.svg)](https://learn.microsoft.com/powershell/)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-2F80ED.svg)](https://agentskills.io/)
 
+[项目网站](https://ch-zhou-0512.github.io/wiztree-disk-cleaner/) · [Wiki](https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/wiki) · [Discussions](https://github.com/CH-ZHOU-0512/wiztree-disk-cleaner/discussions)
+
 一个以安全审批为核心的 Windows 磁盘清理 Agent Skill。它读取 WizTree 官方 CSV 导出，生成三级清理报告，在用户逐项确认后创建不可静默修改的清理计划，并通过 PowerShell 执行经过验证的项目。
 
 > A safety-gated Agent Skill for analyzing official WizTree CSV exports and cleaning Windows disks through staged, auditable approval.
